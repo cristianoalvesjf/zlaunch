@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Meu Launcher Local</title>
+    <style>
+        body {
+            background-color: #121212;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 40px;
+            min-height: 100vh;
+            box-sizing: border-box;
+            position: relative;
+        }
+        /* Camada escura sobre o wallpaper para manter a leitura legível */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(18, 18, 18, 0.72);
+            z-index: -1;
+        }
+        .topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        h1 {
+            margin: 0;
+            font-weight: 600;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+        }
+        .btn-icone-bg {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.15;
+            transition: opacity 0.3s ease, background-color 0.2s ease, transform 0.2s ease;
+        }
+        .btn-icone-bg:hover {
+            opacity: 1;
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: scale(1.1);
+        }
+        .grid-jogos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 25px;
+        }
+        .card-jogo {
+            background-color: rgba(30, 30, 30, 0.9);
+            border-radius: 10px;
+            overflow: hidden;
+            text-decoration: none;
+            color: white;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(4px);
+        }
+        .card-jogo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.8);
+        }
+        .card-jogo img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+        .card-titulo {
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="topo">
+        <h1>Jogos</h1>
+        <div>
+            <input type="file" id="inputWallpaper" accept="image/*" style="display: none;">
+            <button class="btn-icone-bg" onclick="document.getElementById('inputWallpaper').click()" title="Alterar Papel de Parede">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="grid-jogos">
+        <!-- Jogo 1 -->
+        <a href="zfuliex://play" class="card-jogo">
+            <img src="capa-jogo1.jpg" alt="Explorador de Arquivos">
+            <div class="card-titulo">Explorador De Arquivos</div>
+        </a>
+
+        <!-- Exemplo Steam 1 -->
+        <a href="steam://rungameid/730" class="card-jogo">
+            <img src="capa-cs2.jpg" alt="Counter-Strike 2">
+            <div class="card-titulo">Counter-Strike 2</div>
+        </a>
+
+        <!-- Exemplo Steam 2 -->
+        <a href="steam://rungameid/750" class="card-jogo">
+            <img src="capa-cs2.jpg" alt="Counter-Strike 2">
+            <div class="card-titulo">Counter-Strike 2</div>
+        </a>
+
+        <!-- Jogo PS2 (PCSX2) -->
+        <a href="ps2black://play" class="card-jogo">
+            <img src="black-thumb.jpg" alt="Black PS2">
+            <div class="card-titulo">Black</div>
+        </a>
+    </div>
+
+    <script>
+        const inputWallpaper = document.getElementById('inputWallpaper');
+
+        // Carrega o papel de parede salvo ao abrir a página
+        window.addEventListener('DOMContentLoaded', () => {
+            const salvo = localStorage.getItem('launcherWallpaper');
+            if (salvo) {
+                document.body.style.backgroundImage = `url('${salvo}')`;
+            }
+        });
+
+        // Lê a imagem escolhida e salva no navegador
+        inputWallpaper.addEventListener('change', function() {
+            const arquivo = this.files[0];
+            if (!arquivo) return;
+
+            const leitor = new FileReader();
+            leitor.onload = function(e) {
+                const imagemBase64 = e.target.result;
+                document.body.style.backgroundImage = `url('${imagemBase64}')`;
+                try {
+                    localStorage.setItem('launcherWallpaper', imagemBase64);
+                } catch (erro) {
+                    alert('A imagem é muito pesada (acima de ~5MB) para ficar salva automaticamente. Para imagens 4K pesadas, salve o arquivo como "wallpaper.jpg" na mesma pasta do HTML.');
+                }
+            };
+            leitor.readAsDataURL(arquivo);
+        });
+    </script>
+
+</body>
+</html>

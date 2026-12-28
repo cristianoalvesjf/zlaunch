@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Meu Launcher</title>
+<style>
+body {
+    background: #07101f;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 40px;
+    min-height: 100vh;
+    box-sizing: border-box;
+    background-size: cover;
+    background-position: center;
+}
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+    z-index: -1;
+}
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+h1 { font-size: 38px; }
+.btn-icone-bg {
+    background: transparent;
+    border: 0;
+    color: white;
+    cursor: pointer;
+    opacity: .5;
+}
+.btn-icone-bg:hover { opacity: 1; }
+
+.grid-jogos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 200px);
+    gap: 25px;
+}
+.card-jogo {
+    background: rgba(10,20,40,.85);
+    border: 2px solid #087cff;
+    border-radius: 18px;
+    overflow: hidden;
+    color: white;
+    text-decoration: none;
+    transition: .2s;
+    box-shadow: 0 0 15px #087cff55;
+}
+.card-jogo:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 25px #087cff;
+}
+.card-jogo img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    padding: 10px;
+    box-sizing: border-box;
+}
+.card-titulo {
+    padding: 15px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 18px;
+}
+</style>
+</head>
+<body>
+
+<div class="topo">
+    <h1>Jogos</h1>
+    <div>
+        <input type="file" id="inputWallpaper"
+        accept="image/*" hidden>
+        <button class="btn-icone-bg"
+        onclick="document.getElementById('inputWallpaper').click()"
+        title="Alterar papel de parede">
+            🖼️
+        </button>
+    </div>
+</div>
+
+<div class="grid-jogos">
+
+    <a href="zfuliex://play" class="card-jogo">
+        <img src="explorador.png"
+        alt="Explorador de Arquivos">
+        <div class="card-titulo">Zfuliex</div>
+    </a>
+
+</div>
+
+<script>
+const input = document.getElementById('inputWallpaper');
+
+const salvo = localStorage.getItem('launcherWallpaper');
+if (salvo) {
+    document.body.style.backgroundImage =
+    `url("${salvo}")`;
+}
+
+input.addEventListener('change', function() {
+    const arquivo = this.files[0];
+    if (!arquivo) return;
+
+    const leitor = new FileReader();
+
+    leitor.onload = function(e) {
+        document.body.style.backgroundImage =
+        `url("${e.target.result}")`;
+
+        try {
+            localStorage.setItem(
+                'launcherWallpaper',
+                e.target.result
+            );
+        } catch {
+            alert('Imagem muito grande!');
+        }
+    };
+
+    leitor.readAsDataURL(arquivo);
+});
+</script>
+
+</body>
+</html>
