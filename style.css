@@ -1,0 +1,408 @@
+body {
+    background-color: #121212;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #ffffff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 40px;
+    min-height: 100vh;
+    box-sizing: border-box;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 18, 18, 0.72);
+    z-index: -1;
+}
+
+/* Container principal: JOGOS na esquerda, dock centralizado, menu na direita */
+.topo {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+h1 {
+    margin: 0;
+    font-size: 4rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.95);
+    flex-shrink: 0;
+}
+
+/* Menu Três Tracinhos */
+.menu-container {
+    position: relative;
+    margin-left: auto;
+    z-index: 9999;
+    flex-shrink: 0;
+}
+
+.btn-menu {
+    background: rgba(15, 15, 20, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    font-size: 22px;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    opacity: 0.45;
+    transition: opacity 0.25s, background 0.25s, transform 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-menu:hover, .btn-menu.ativo {
+    opacity: 1;
+    background: rgba(25, 25, 32, 0.85);
+    transform: scale(1.05);
+}
+
+.menu-dropdown {
+    position: absolute;
+    top: 52px;
+    right: 0;
+    width: 230px;
+    background: rgba(20, 20, 26, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+}
+
+.menu-oculto {
+    display: none !important;
+}
+
+.menu-dropdown button {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.menu-dropdown button:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Grid e Cards de Jogos */
+.grid-jogos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 25px;
+    justify-content: center;
+}
+
+.card-jogo {
+    position: relative;
+    background-color: rgba(30, 30, 36, 0.9);
+    border-radius: 10px;
+    overflow: hidden;
+    text-decoration: none;
+    color: white;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    backdrop-filter: blur(4px);
+}
+
+.card-jogo:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.8);
+}
+
+.card-jogo img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    background-color: #1c1c22;
+}
+
+.card-titulo {
+    padding: 14px 12px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 17px;
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    margin-top: auto;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.card-editar {
+    position: absolute;
+    top: 8px;
+    right: 38px;
+    width: 24px;
+    height: 24px;
+    background: rgba(0, 120, 212, 0.9);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    transition: background 0.2s, opacity 0.2s ease, transform 0.2s ease;
+}
+
+.card-editar:hover {
+    background: #0078d4;
+}
+
+.card-remover {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 24px;
+    height: 24px;
+    background: rgba(255, 68, 68, 0.9);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Barra de Atalhos centralizada no espaço entre JOGOS e o menu */
+#dock-container {
+    position: static;
+    transform: none;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: transparent;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    flex-wrap: wrap;
+}
+
+#dock-atalhos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.dock-item {
+    position: relative;
+    width: 75px;
+    height: 75px;
+    flex-shrink: 0;
+    border-radius: 20px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-decoration: none;
+    font-size: 28px;
+    overflow: hidden;
+    transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dock-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+    display: block;
+}
+
+.dock-item:hover {
+    transform: translateY(-4px) scale(1.08);
+    filter: brightness(1.12);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55);
+}
+
+.dock-editar {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 18px;
+    height: 18px;
+    background: #0078d4;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    z-index: 2;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.dock-remover {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 18px;
+    height: 18px;
+    background: #ff4444;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    z-index: 2;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Botão + oculto do dock (usar pelo menu hambúrguer) */
+#btn-add-atalho {
+    display: none !important;
+}
+
+/* Modais */
+.modal-oculto { display: none !important; }
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+}
+
+.modal-conteudo {
+    background: #1e1e24;
+    padding: 22px;
+    border-radius: 12px;
+    width: 310px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.modal-conteudo h3 { margin: 0; font-size: 18px; }
+
+.modal-conteudo input[type="text"] {
+    padding: 9px 11px;
+    border-radius: 6px;
+    border: 1px solid #444;
+    background: #2b2b33;
+    color: #fff;
+    outline: none;
+}
+
+.label-arquivo {
+    font-size: 13px;
+    color: #ccc;
+    background: #2b2b33;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px dashed #555;
+    cursor: pointer;
+    text-align: center;
+}
+
+.modal-botoes { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+.modal-botoes button { padding: 7px 14px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+.btn-cancelar { background: #444; color: #fff; }
+.btn-salvar { background: #0078d4; color: #fff; }
+
+/* Relógio Digital */
+#relogio-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(15, 15, 20, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 10px 16px;
+    border-radius: 16px;
+    backdrop-filter: blur(8px);
+    z-index: 9999;
+    user-select: none;
+}
+
+#relogio-digital { font-family: 'Segoe UI', Consolas, monospace; font-size: 22px; font-weight: bold; }
+
+#btn-atualizar-hora {
+    background: transparent;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 0.2s, transform 0.4s ease;
+}
+
+#btn-atualizar-hora:hover { opacity: 1; }
+.girando { transform: rotate(360deg); }
+
+/* --- CONTROLE DO MODO DE EDIÇÃO --- */
+.card-editar,
+.card-remover,
+.dock-editar,
+.dock-remover,
+.icone-acao {
+    opacity: 0;
+    pointer-events: none;
+}
+
+body.modo-edicao .card-editar,
+body.modo-edicao .card-remover,
+body.modo-edicao .dock-editar,
+body.modo-edicao .dock-remover,
+body.modo-edicao .icone-acao {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+body.modo-edicao .card-jogo {
+    outline: 1px dashed rgba(255, 255, 255, 0.4);
+}
+
+body.modo-edicao .dock-item {
+    outline: none;
+}

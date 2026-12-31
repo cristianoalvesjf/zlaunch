@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Launcher Local</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .header-titulo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .btn-retro-games {
+            padding: 8px 16px;
+            background-color: #2b2b2b;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            border: 1px solid #444;
+            font-family: sans-serif;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        .btn-retro-games:hover {
+            background-color: #444;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="topo">
+        <div class="header-titulo-container">
+            <h1>Jogos</h1>
+            <a href="emulador.html" class="btn-retro-games">🕹️ Retro Games</a>
+        </div>
+
+        <!-- Barra Flutuante (Dock) -->
+        <div id="dock-container" class="dock-topo">
+            <div id="dock-atalhos"></div>
+            <button id="btn-add-atalho" type="button" title="Adicionar atalho">+</button>
+        </div>
+
+        <!-- Menu Principal -->
+        <div class="menu-container">
+            <button id="btn-menu" class="btn-menu" title="Menu">☰</button>
+            <div id="menu-dropdown" class="menu-dropdown menu-oculto">
+                <button id="btn-modo-edicao">Modo de Edição: OFF</button>
+                <button id="menu-wallpaper">Alterar Papel de Parede</button>
+                <button id="menu-add-jogo">🎮 Adicionar Jogo</button>
+                <button id="menu-add-atalho">Adicionar Atalho na Dock</button>
+            </div>
+        </div>
+    </header>
+
+    <input type="file" id="inputWallpaper" accept="image/*" style="display: none;">
+
+    <!-- Grade de Jogos (preenchida via JS) -->
+    <main id="grid-jogos" class="grid-jogos"></main>
+
+    <!-- Relógio Digital -->
+    <div id="relogio-container">
+        <span id="relogio-digital">00:00:00</span>
+        <button id="btn-atualizar-hora" title="Sincronizar Hora"></button>
+    </div>
+
+    <!-- Modal: Adicionar / Editar Jogo -->
+    <div id="modal-jogo" class="modal-overlay modal-oculto">
+        <div class="modal-conteudo">
+            <h3 id="modal-jogo-titulo">Adicionar Jogo</h3>
+            <input type="text" id="jogo-nome" placeholder="Nome do Jogo">
+            <input type="text" id="jogo-url" placeholder="Protocolo ou URL (ex: jogo://play)">
+            <input type="text" id="jogo-capa-url" placeholder="Caminho ou URL da capa">
+            <label for="jogo-capa-arquivo" class="label-arquivo">Ou selecionar imagem do PC</label>
+            <input type="file" id="jogo-capa-arquivo" accept="image/*" style="display: none;">
+            <div class="modal-botoes">
+                <button id="btn-cancelar-jogo" class="btn-cancelar">Cancelar</button>
+                <button id="btn-salvar-jogo" class="btn-salvar">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Adicionar / Editar Atalho na Dock -->
+    <div id="modal-atalho" class="modal-overlay modal-oculto">
+        <div class="modal-conteudo">
+            <h3 id="modal-atalho-titulo">Novo Atalho</h3>
+            <input type="text" id="input-nome" placeholder="Nome do Atalho">
+            <input type="text" id="input-url" placeholder="URL ou Protocolo">
+            <input type="text" id="input-icone" placeholder="Emoji, URL ou caminho do ícone">
+            <label for="atalho-icone-arquivo" class="label-arquivo">Ou selecionar ícone do PC</label>
+            <input type="file" id="atalho-icone-arquivo" accept="image/*" style="display: none;">
+            <div class="modal-botoes">
+                <button id="btn-cancelar" class="btn-cancelar">Cancelar</button>
+                <button id="btn-salvar" class="btn-salvar">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="dock/atalhos.js"></script>
+    <script src="jogos/jogos.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+</html>
